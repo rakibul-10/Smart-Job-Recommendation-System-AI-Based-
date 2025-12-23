@@ -1,0 +1,37 @@
+<div class="container-fluid mt-4">
+  <h2 class="mb-4">Browse All Jobs</h2>
+
+  <div class="row mb-4">
+    <div class="col-md-12">
+      <div class="input-group">
+        <input type="text" class="form-control" placeholder="Search jobs..." [(ngModel)]="searchKeyword" (keyup.enter)="searchJobs()" />
+        <button class="btn btn-primary" (click)="searchJobs()">Search</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="text-center">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && jobs.length === 0" class="alert alert-info">
+    No jobs found.
+  </div>
+
+  <div *ngFor="let job of jobs" class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">{{ job.title }}</h5>
+      <p class="text-muted">{{ job.recruiter?.firstName }} {{ job.recruiter?.lastName }}</p>
+      <p class="card-text">{{ job.description }}</p>
+      <div class="mb-2">
+        <span class="badge bg-primary">{{ job.jobType }}</span>
+        <span class="badge bg-secondary">{{ job.location }}</span>
+        <span class="badge bg-warning">{{ job.experienceRequired }} years</span>
+      </div>
+      <p><strong>Salary:</strong> ${{ job.salaryMin }} - ${{ job.salaryMax }}</p>
+      <button class="btn btn-success btn-sm">View Details</button>
+    </div>
+  </div>
+</div>

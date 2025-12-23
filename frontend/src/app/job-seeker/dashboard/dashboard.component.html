@@ -1,0 +1,89 @@
+<div class="container-fluid mt-4">
+  <div class="row">
+    <div class="col-md-12">
+      <h1 class="mb-4">Job Recommendations Dashboard</h1>
+    </div>
+  </div>
+
+  <!-- Resume Upload Section -->
+  <div class="row mb-4">
+    <div class="col-md-12">
+      <div class="card">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">Upload Your Resume</h5>
+        </div>
+        <div class="card-body">
+          <div class="mb-3">
+            <label for="resumeFile" class="form-label">Upload PDF Resume</label>
+            <input class="form-control" type="file" id="resumeFile" accept=".pdf" (change)="onFileSelected($event)" />
+          </div>
+          <div *ngIf="error" class="alert alert-danger" role="alert">
+            {{ error }}
+          </div>
+          <button class="btn btn-success" (click)="uploadResume()" [disabled]="uploadingResume">
+            <span *ngIf="!uploadingResume">Upload Resume</span>
+            <span *ngIf="uploadingResume">
+              <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+              Uploading...
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recommendations Section -->
+  <div class="row">
+    <div class="col-md-12">
+      <h3 class="mb-3">Personalized Job Matches</h3>
+      <div *ngIf="loading" class="text-center">
+        <div class="spinner-border" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+      </div>
+
+      <div *ngIf="!loading && recommendations.length === 0" class="alert alert-info">
+        No job recommendations found. Upload your resume to get recommendations!
+      </div>
+
+      <div *ngFor="let recommendation of recommendations" class="card mb-3">
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-8">
+              <h5 class="card-title">{{ recommendation.job.title }}</h5>
+              <p class="text-muted">{{ recommendation.job.recruiter?.firstName }} {{ recommendation.job.recruiter?.lastName }}</p>
+              <p class="card-text">{{ recommendation.job.description }}</p>
+              <div class="mb-2">
+                <span class="badge bg-primary">{{ recommendation.job.jobType }}</span>
+                <span class="badge bg-secondary">{{ recommendation.job.location }}</span>
+                <span class="badge bg-warning">{{ recommendation.job.experienceRequired }} years</span>
+              </div>
+              <p><strong>Salary:</strong> ${{ recommendation.job.salaryMin }} - ${{ recommendation.job.salaryMax }}</p>
+              <div class="mb-2">
+                <strong>Matched Skills:</strong>
+                <span *ngFor="let skill of recommendation.matchedSkills" class="badge bg-success me-1">{{ skill }}</span>
+              </div>
+              <div class="mb-2">
+                <strong>Missing Skills:</strong>
+                <span *ngFor="let skill of recommendation.missingSkills" class="badge bg-danger me-1">{{ skill }}</span>
+              </div>
+              <p class="text-muted">{{ recommendation.relevanceReason }}</p>
+            </div>
+            <div class="col-md-4">
+              <div class="card bg-light">
+                <div class="card-body text-center">
+                  <h4>Matching</h4>
+                  <div class="display-4 text-success">{{ recommendation.matchingPercentage }}%</div>
+                  <div class="progress">
+                    <div class="progress-bar" role="progressbar" [style.width.%]="recommendation.matchingPercentage"></div>
+                  </div>
+                  <button class="btn btn-primary btn-sm mt-3" (click)="applyJob(recommendation.job.id || 0)">Apply Now</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
